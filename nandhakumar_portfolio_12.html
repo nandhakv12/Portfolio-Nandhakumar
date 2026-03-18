@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandhakumar Vadivel</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f9f8f5;--surface:#fff;--ink:#111110;--ink-2:#484842;--ink-3:#9a9a92;--rule:#e4e2d9;--accent:#1a3a2a;--accent-light:#e8f2ec;--tag:#eeecea;--tag-ink:#3a3a36}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(249,248,245,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.nav-logo{font-family:'Lora',serif;font-size:16px;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:12.5px;color:var(--ink-3);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-open{font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-light);padding:5px 14px;border-radius:2px;text-decoration:none}
+.wrap{max-width:800px;margin:0 auto;padding:0 2rem}
+
+/* pages */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* hero */
+.hero{padding:110px 0 72px;border-bottom:1px solid var(--rule)}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 2.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.eyebrow-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-family:'Lora',serif;font-size:clamp(36px,5.5vw,54px);line-height:1.12;letter-spacing:-.02em;margin-bottom:.9rem}
+.hero h1 span{font-style:italic;color:var(--ink-2)}
+.hero-lead{font-size:16.5px;color:var(--ink-2);line-height:1.8;max-width:580px;margin-bottom:2rem}
+.hero-lead strong{color:var(--ink);font-weight:500}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-solid{font-size:13px;font-weight:500;background:var(--ink);color:var(--bg);padding:9px 20px;border-radius:2px;text-decoration:none;transition:opacity .2s;cursor:pointer;border:none}
+.btn-solid:hover{opacity:.78}
+.btn-text{font-size:13px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px;transition:all .2s;cursor:pointer}
+.btn-text:hover{color:var(--ink);border-color:var(--ink)}
+
+/* chapter */
+.chapter{display:flex;align-items:center;gap:14px;margin-bottom:2.25rem}
+.ch-num{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-3);letter-spacing:.08em}
+.ch-line{flex:1;height:1px;background:var(--rule)}
+.ch-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase}
+section{padding:68px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+
+/* story */
+.sb{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-bottom:2.5rem}
+.sb:last-child{margin-bottom:0}
+.sl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);letter-spacing:.06em;line-height:1.5;padding-top:3px}
+.sc h3{font-family:'Lora',serif;font-size:19px;line-height:1.3;color:var(--ink);margin-bottom:.65rem;font-weight:500}
+.sc p{font-size:14.5px;color:var(--ink-2);line-height:1.8;margin-bottom:.75rem}
+.sc p:last-child{margin-bottom:0}
+.sc strong{color:var(--ink);font-weight:500}
+.pull{font-family:'Lora',serif;font-style:italic;font-size:17px;color:var(--ink-2);line-height:1.65;border-left:2px solid var(--rule);padding-left:1.25rem;margin:1.5rem 0}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin:2.5rem 0}
+.mc{background:var(--surface);padding:1.25rem 1rem;text-align:center}
+.mn{font-family:'Lora',serif;font-size:26px;color:var(--ink);line-height:1;margin-bottom:5px}
+.ml{font-size:11px;color:var(--ink-3);line-height:1.4}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7rem}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--tag-ink);background:var(--tag);padding:2px 8px;border-radius:2px}
+.tag-g{color:var(--accent);background:var(--accent-light)}
+
+/* research */
+.ri{padding:1.5rem 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start}
+.ri:last-child{border-bottom:none;padding-bottom:0}
+.rn{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);padding-top:2px}
+.rt{font-size:14.5px;font-weight:500;color:var(--ink);margin-bottom:.25rem;line-height:1.4}
+.rv{font-size:13px;color:var(--ink-3);font-family:'IBM Plex Mono',monospace}
+.rb{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:8px}
+
+/* project cards */
+.proj-grid{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.pc{background:var(--surface);padding:1.5rem;transition:background .15s;cursor:pointer}
+.pc:hover{background:#faf9f7}
+.pt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;gap:1rem}
+.pn{font-size:15px;font-weight:500;color:var(--ink);line-height:1.3}
+.pl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px;white-space:nowrap;flex-shrink:0}
+.pl:hover{color:var(--ink);border-color:var(--ink)}
+.ps{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin-bottom:.85rem}
+.view-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:var(--accent-light);padding:3px 10px;border-radius:2px;border:none;cursor:pointer;margin-top:.75rem;display:inline-block}
+
+/* skills */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem}
+.sk h4{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.65rem}
+
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.ci{background:var(--surface);padding:1.25rem 1.5rem;text-decoration:none;display:block;transition:background .15s}
+.ci:hover{background:#faf9f7}
+.cl{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.cv{font-size:14px;color:var(--ink);font-weight:500}
+
+footer{text-align:center;padding:3rem 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);letter-spacing:.04em;border-top:1px solid var(--rule)}
+
+/* PROJECT DETAIL PAGE */
+.proj-detail{padding:90px 0 60px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-3);cursor:pointer;border:none;background:none;padding:0;margin-bottom:2.5rem;transition:color .2s}
+.back-btn:hover{color:var(--ink)}
+.pd-hero{padding-bottom:2.5rem;border-bottom:1px solid var(--rule);margin-bottom:2.5rem}
+.pd-label{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem}
+.pd-title{font-family:'Lora',serif;font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin-bottom:1rem}
+.pd-lead{font-size:16px;color:var(--ink-2);line-height:1.8;max-width:620px;margin-bottom:1.5rem}
+.pd-links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.pd-section{margin-bottom:2.5rem}
+.pd-section h2{font-family:'Lora',serif;font-size:20px;color:var(--ink);margin-bottom:1rem;font-weight:500}
+.pd-section p{font-size:14.5px;color:var(--ink-2);line-height:1.85;margin-bottom:.85rem}
+.pd-section p:last-child{margin-bottom:0}
+.pd-section strong{color:var(--ink);font-weight:500}
+.pd-section ul{list-style:none;margin-bottom:.85rem}
+.pd-section ul li{font-size:14.5px;color:var(--ink-2);line-height:1.75;padding:3px 0 3px 16px;position:relative}
+.pd-section ul li::before{content:'→';position:absolute;left:0;color:var(--ink-3);font-size:12px;top:5px}
+.arch-box{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:1.25rem 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-2);line-height:1.9;overflow-x:auto;margin-bottom:1rem}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-bottom:1rem}
+.metric-row .mc{text-align:left}
+.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.lesson{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:1rem 1.25rem}
+.lesson h4{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.4rem}
+.lesson p{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:640px){
+  .sb{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .sg{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr}
+  .nav-links{display:none}
+  nav{padding:0 1.25rem}
+  .wrap{padding:0 1.25rem}
+  .metric-row{grid-template-columns:1fr}
+  .lesson-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home');return false;">Nandhakumar Vadivel</a>
+  <ul class="nav-links">
+    <li><a href="#story" onclick="showPage('home');setTimeout(()=>document.getElementById('story').scrollIntoView({behavior:'smooth'}),50);return false;">Story</a></li>
+    <li><a href="#projects" onclick="showPage('home');setTimeout(()=>document.getElementById('projects').scrollIntoView({behavior:'smooth'}),50);return false;">Projects</a></li>
+    <li><a href="#research" onclick="showPage('home');setTimeout(()=>document.getElementById('research').scrollIntoView({behavior:'smooth'}),50);return false;">Research</a></li>
+    <li><a href="#contact" onclick="showPage('home');setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),50);return false;">Contact</a></li>
+    <li><a href="#" onclick="showPage('scholar');return false;">Research</a></li>
+  </ul>
+  <a class="nav-open" href="#" onclick="openMail();return false;">Open to work</a>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+<main><div class="wrap">
+
+<div class="hero reveal">
+  <div class="hero-eyebrow"><div class="dot"></div><span class="eyebrow-text">AI/ML Engineer · New York</span></div>
+  <h1>Building AI that<br><span>earns trust</span><br>in production.</h1>
+  <p class="hero-lead">I started out curious about how machines learn. Somewhere along the way, I became obsessed with a harder question — <strong>why do well-engineered AI systems still break down when they meet real users?</strong> That gap between evaluation and production is where I spend most of my time.</p>
+  <div class="hero-cta">
+    <a class="btn-solid" href="#" onclick="openMail();return false;">Get in touch</a>
+    <a class="btn-text" href="https://github.com/nandhakv12" target="_blank">GitHub ↗</a>
+    <a class="btn-text" href="https://www.linkedin.com/in/nandha12/" target="_blank">LinkedIn ↗</a>
+  </div>
+</div>
+
+<section id="story" class="reveal">
+  <div class="chapter"><span class="ch-num">01</span><div class="ch-line"></div><span class="ch-title">The Story So Far</span></div>
+
+  <div class="sb">
+    <div class="sl">Where it began<br>2020 – 2024<br>Chennai, India</div>
+    <div class="sc">
+      <h3>From curiosity to code</h3>
+      <p>I studied Information Technology at Easwari Engineering College in Chennai, but my real education happened in the gaps — building a <strong>vision-based eye-gaze assistive system</strong> for paralysed patients, a self-checkout AI for supermarkets, and a hand gesture prediction system. Three published papers before I graduated. Four citations as first author.</p>
+      <p>Each project had the same DNA: a real human problem, an unconventional solution, and a stubborn refusal to stop before it worked.</p>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">First real job<br>Dec 2023 – Jul 2024<br>Chennai</div>
+    <div class="sc">
+      <h3>Learning what production actually means</h3>
+      <p>At DD Royal LLC, I built ML models on <strong>100,000+ e-commerce transactions</strong> — pricing prediction, dynamic demand forecasting, customer segmentation. The models worked. But I learned something more important: a model that performs in a notebook and a model that a business trusts to make real decisions are two very different things.</p>
+      <div class="tags"><span class="tag">XGBoost</span><span class="tag">scikit-learn</span><span class="tag">Python</span><span class="tag">A/B Testing</span><span class="tag">Tableau</span></div>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Graduate school<br>Aug 2024 – Dec 2025<br>Buffalo, NY</div>
+    <div class="sc">
+      <h3>Going deeper, on purpose</h3>
+      <p>I chose the University at Buffalo's MS in Artificial Intelligence to understand <strong>why</strong> things work and where they break. Deep Learning, RL, Computer Vision, NLP, Big Data — not as a checklist, but as foundations.</p>
+      <p>Alongside coursework, I built a multiagent RL system with 35% faster convergence, a Vision Transformer that detected AI-generated images at 92%+ accuracy under adversarial attack, and a full RAG system with >95% answer faithfulness using a ReAct agent.</p>
+    </div>
+  </div>
+
+  <div class="sb">
+    <div class="sl">Industry<br>May 2025 – Dec 2025<br>New York</div>
+    <div class="sc">
+      <h3>Where I am now — shipping GenAI that holds up</h3>
+      <p>At InCtrl LLC, I work on production LLM systems for investment-banking operations. Financial institutions can't afford hallucinations. "It works most of the time" isn't acceptable.</p>
+      <p>I designed a RAG pipeline with semantic chunking, hybrid retrieval, and re-ranking that <strong>cut support turnaround time by 40%</strong>. I built multiagent systems with LangChain and CrewAI, and the testing infrastructure — prompt regression tests, hallucination controls, human-in-the-loop checkpoints — that lets us ship with confidence.</p>
+      <div class="pull">"The hardest part of GenAI isn't building the pipeline. It's knowing when to trust it — and building the infrastructure that earns that trust."</div>
+      <div class="tags"><span class="tag tag-g">LangChain</span><span class="tag tag-g">CrewAI</span><span class="tag tag-g">RAG</span><span class="tag tag-g">OpenAI APIs</span><span class="tag tag-g">Pinecone</span><span class="tag tag-g">FastAPI</span><span class="tag tag-g">AWS</span></div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="mc"><div class="mn">40%</div><div class="ml">Latency cut on production LLM</div></div>
+    <div class="mc"><div class="mn">25%</div><div class="ml">Forecast accuracy improvement</div></div>
+    <div class="mc"><div class="mn">92%+</div><div class="ml">Adversarial image detection</div></div>
+    <div class="mc"><div class="mn">4</div><div class="ml">IEEE citations · first author</div></div>
+  </div>
+</section>
+
+<section id="work" class="reveal">
+  <div class="chapter"><span class="ch-num">02</span><div class="ch-line"></div><span class="ch-title">What I Work On</span></div>
+  <div class="sb"><div class="sl">GenAI &<br>LLM Systems</div><div class="sc"><h3>Making language models reliable enough to ship</h3><p>RAG pipelines, multiagent orchestration, prompt engineering, hallucination mitigation, evaluation frameworks. I care about the full loop — not just building the system but measuring whether it's trustworthy.</p></div></div>
+  <div class="sb"><div class="sl">NLP &<br>Language</div><div class="sc"><h3>Language as structured data</h3><p>Intent classification, entity recognition, dialogue management, transformer-based models (BERT, GPT). Built medical entity recognition at 90%+ accuracy and multi-turn dialogue systems that stay coherent across long conversations.</p></div></div>
+  <div class="sb"><div class="sl">ML & Data<br>Pipelines</div><div class="sc"><h3>From raw data to decisions people trust</h3><p>End-to-end ML pipelines, forecasting, classification, feature engineering, A/B testing. Processed 10M+ event logs with Spark and Kafka, built pricing models on 100K+ transactions.</p></div></div>
+  <div class="sb"><div class="sl">Computer<br>Vision & RL</div><div class="sc"><h3>Seeing and deciding</h3><p>CNNs, Vision Transformers, YOLOv5, Faster R-CNN. Multi-agent RL with 35% faster convergence using PER and Offline RL. RL fascinates me because it forces you to define what "good" means over time.</p></div></div>
+  <div class="sg">
+    <div class="sk"><h4>Languages & Frameworks</h4><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span><span class="tag">JavaScript</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-learn</span></div></div>
+    <div class="sk"><h4>GenAI Stack</h4><div class="tags"><span class="tag">LangChain</span><span class="tag">CrewAI</span><span class="tag">OpenAI API</span><span class="tag">HuggingFace</span><span class="tag">Pinecone</span><span class="tag">FAISS</span><span class="tag">RASA</span></div></div>
+    <div class="sk"><h4>Data & MLOps</h4><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">FastAPI</span><span class="tag">PySpark</span><span class="tag">Airflow</span><span class="tag">Kubernetes</span><span class="tag">Tableau</span></div></div>
+    <div class="sk"><h4>Models & Techniques</h4><div class="tags"><span class="tag">BERT / GPT</span><span class="tag">XGBoost</span><span class="tag">CatBoost</span><span class="tag">YOLOv5</span><span class="tag">ViTs</span><span class="tag">RAG</span><span class="tag">RL</span></div></div>
+  </div>
+</section>
+
+<section id="research" class="reveal">
+  <div class="chapter"><span class="ch-num">03</span><div class="ch-line"></div><span class="ch-title">Research & Publications</span></div>
+  <div class="sb" style="margin-bottom:2rem"><div class="sl">Why I research</div><div class="sc"><p style="font-size:14.5px;color:var(--ink-2);line-height:1.8">I published my first paper as an undergraduate because I couldn't find existing work that solved the problem I was working on. Research, for me, isn't separate from engineering — it's what happens when the tools don't exist yet.</p></div></div>
+  <div class="ri"><div class="rn">01</div><div><div class="rt"><a href="https://ieeexplore.ieee.org/document/10193204" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">AI-Driven Produce Management and Self-Checkout System for Supermarkets</a><span class="rb">4 Citations · First Author</span><a href="https://ieeexplore.ieee.org/document/10193204" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div><div class="rv">4th ICESC · 2023</div></div></div>
+  <div class="ri"><div class="rn">02</div><div><div class="rt"><a href="https://ieeexplore.ieee.org/document/10602260" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">Gazecon — Assistive Control System for Paralyzed People Using Vision-Based Eye-Gaze Tracking</a><a href="https://ieeexplore.ieee.org/document/10602260" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div><div class="rv">ACCAI · 2024</div></div></div>
+  <div class="ri"><div class="rn">03</div><div><div class="rt"><a href="https://ieeexplore.ieee.org/document/10368876" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">Intelligent System for Online Hand Gesture Prediction</a><a href="https://ieeexplore.ieee.org/document/10368876" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div><div class="rv">RMKMATE · 2023</div></div></div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="chapter"><span class="ch-num">04</span><div class="ch-line"></div><span class="ch-title">Things I've Built</span></div>
+  <div class="sb" style="margin-bottom:2rem"><div class="sl">How I choose projects</div><div class="sc"><p style="font-size:14.5px;color:var(--ink-2);line-height:1.8">I build projects when a problem genuinely interests me or when I want to understand something deeply enough to have an opinion. The question I always start with: what does failure look like for the actual user — and how do I engineer backward from that?</p></div></div>
+  <div class="proj-grid">
+
+    <div class="pc" onclick="showProject('alphabet')">
+      <div class="pt"><div class="pn">RAG System — Alphabet 10-K Financial Analysis</div><span class="pl">View details →</span></div>
+      <p class="ps">Production RAG system for financial document Q&A. Hybrid search (ChromaDB + BM25 + RRF), ReAct agent with dynamic tool routing, LangSmith observability, RAGAS evaluation. >95% answer faithfulness. Built from scratch — not a tutorial clone.</p>
+      <div class="tags"><span class="tag">Claude API</span><span class="tag">ChromaDB</span><span class="tag">BGE-M3</span><span class="tag">BM25+RRF</span><span class="tag">ReAct</span><span class="tag">LangSmith</span><span class="tag">RAGAS</span><span class="tag">Streamlit</span></div>
+    </div>
+
+    <div class="pc" onclick="showProject('docmate')">
+      <div class="pt"><div class="pn">DocMate-AI — Medical AI Chatbot</div><span class="pl">View details →</span></div>
+      <p class="ps">Healthcare AI engineered backward from its failure mode: a hallucinating assistant causes real harm. Hybrid retrieval, re-ranking, hallucination checkpoints, voice-enabled via Whisper, HIPAA-compliant deployment on AWS ECS. 90%+ entity recognition.</p>
+      <div class="tags"><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">BERT</span><span class="tag">FAISS</span><span class="tag">Pinecone</span><span class="tag">Whisper</span><span class="tag">FastAPI</span><span class="tag">AWS ECS</span></div>
+    </div>
+
+    <div class="pc" onclick="showProject('rl')">
+      <div class="pt"><div class="pn">Optimized RL for Decision-Making</div><span class="pl">View details →</span></div>
+      <p class="ps">Multi-agent reinforcement learning with Prioritized Experience Replay and Offline RL on CartPole. A2C architecture with Optuna hyperparameter tuning. 35% faster convergence, 25% lower variance. The core insight: sample efficiency matters as much as final performance.</p>
+      <div class="tags"><span class="tag">PyTorch</span><span class="tag">A2C</span><span class="tag">OpenAI Gym</span><span class="tag">PER</span><span class="tag">Optuna</span><span class="tag">Offline RL</span></div>
+    </div>
+
+    <div class="pc" onclick="showProject('blurred')">
+      <div class="pt"><div class="pn">Blurred Realities — AI Image Detection</div><span class="pl">View details →</span></div>
+      <p class="ps">Can a model reliably distinguish real from synthetic images under adversarial attack? Vision Transformer + CNN + Contrastive Learning pipeline achieving 92%+ accuracy under FGSM attacks, JPEG compression, and blur perturbations.</p>
+      <div class="tags"><span class="tag">Vision Transformers</span><span class="tag">CNNs</span><span class="tag">Contrastive Learning</span><span class="tag">FGSM</span><span class="tag">PyTorch</span></div>
+    </div>
+
+    <div class="pc" onclick="showProject('ecommerce')">
+      <div class="pt"><div class="pn">E-commerce Behavior Analysis at Scale</div><span class="pl">View details →</span></div>
+      <p class="ps">10M+ clickstream logs. Hadoop + Spark + Kafka ingestion, Dockerized environment, HDFS storage. RFM segmentation, churn prediction, ARIMA/Prophet forecasting, cohort analysis. 35% faster query performance.</p>
+      <div class="tags"><span class="tag">PySpark</span><span class="tag">Kafka</span><span class="tag">HDFS</span><span class="tag">Docker</span><span class="tag">ARIMA</span><span class="tag">Prophet</span><span class="tag">Tableau</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="chapter"><span class="ch-num">05</span><div class="ch-line"></div><span class="ch-title">Let's Talk</span></div>
+  <div class="sb" style="margin-bottom:2rem">
+    <div class="sl">What I'm looking for</div>
+    <div class="sc"><h3>Open to AI/ML, NLP, GenAI, and Data Science roles</h3><p style="font-size:14.5px;color:var(--ink-2);line-height:1.8">I'm finishing my MS in December 2025 and actively exploring full-time roles in New York and remotely. I'm most excited about teams building production AI systems where reliability and trust matter — not just demo performance.</p></div>
+  </div>
+  <div class="cg">
+    <a class="ci" href="#" onclick="openMail();return false;"><div class="cl">Email</div><div class="cv"><span class="__cf_email__" data-cfemail="07696669636f666c71363547606a666e6b2964686a">[email&#160;protected]</span></div></a>
+    <a class="ci" href="tel:+12013449063"><div class="cl">Phone</div><div class="cv">+1 (201) 344-9063</div></a>
+    <a class="ci" href="https://github.com/nandhakv12" target="_blank"><div class="cl">GitHub</div><div class="cv">github.com/nandhakv12</div></a>
+    <a class="ci" href="https://www.linkedin.com/in/nandha12/" target="_blank"><div class="cl">LinkedIn</div><div class="cv">linkedin.com/in/nandha12</div></a>
+    <a class="ci" href="#" onclick="showPage('scholar');return false;"><div class="cl">Google Scholar</div><div class="cv">7 citations · 4 papers ↗</div></a>
+  </div>
+</section>
+
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; New York, USA</footer>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PROJECT: ALPHABET 10-K
+══════════════════════════════════════ -->
+<div id="page-alphabet" class="page">
+<main><div class="wrap">
+<div class="proj-detail">
+  <button class="back-btn" onclick="showPage('home')">← Back to portfolio</button>
+  <div class="pd-hero">
+    <div class="pd-label">Project 01 · GenAI · RAG · Agentic AI</div>
+    <h1 class="pd-title">Production RAG System for Alphabet 10-K Financial Analysis</h1>
+    <p class="pd-lead">A full end-to-end Retrieval-Augmented Generation system built from scratch for analyzing Alphabet Inc.'s 2025 10-K SEC filing. Not a tutorial clone — a real production system with hybrid search, agentic reasoning, evaluation pipelines, and live monitoring.</p>
+    <div class="pd-links">
+      <a class="btn-solid" href="https://github.com/nandhakv12/alphabet-10k" target="_blank">GitHub ↗</a>
+      <a class="btn-text" href="https://huggingface.co/spaces/nandhak12/alphabet-10k-analyst" target="_blank">Live Demo ↗</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="mc"><div class="mn">>95%</div><div class="ml">Answer faithfulness (RAGAS)</div></div>
+    <div class="mc"><div class="mn">601</div><div class="ml">Semantically-chunked document chunks</div></div>
+    <div class="mc"><div class="mn">~40%</div><div class="ml">Reduction in unnecessary tool calls via system prompt routing</div></div>
+  </div>
+
+  <div class="pd-section">
+    <h2>The Problem</h2>
+    <p>A 10-K is not a clean document. It's a mix of dense narrative prose (risk factors, MD&A), structured financial tables (income statement, balance sheet), legal footnotes, and repeated boilerplate. A naive chunking strategy — splitting every 1,000 characters — destroys semantic structure. A table split across two chunks becomes meaningless. A risk factor split mid-sentence loses context.</p>
+    <p>On top of that, financial questions require multi-step reasoning. "Is Alphabet's cash sufficient to cover its long-term debt?" requires searching for the cash position, then the debt figure, then comparing them. A single RAG retrieval step can't do this. An agent can.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Architecture — 7 Phases</h2>
+    <div class="arch-box">User Query
+    │
+    ▼
+Streamlit UI (Chat + RAG Panel + Traces)
+    │
+    ▼
+ReAct Agent (Claude claude-opus-4-5)
+System Prompt + Tool Routing
+    │              │
+    ▼              ▼
+text_search    table_search
+(prose)        (financials)
+    │              │
+    └──────┬────────┘
+           ▼
+  Hybrid Retriever
+  BM25 + ChromaDB → RRF Fusion
+  Content-Type Metadata Filter
+           │
+           ▼
+  ChromaDB (601 chunks)
+  BGE-M3 Embeddings
+           │
+           ▼ (all steps)
+  LangSmith
+  Traces · Tokens · Latency · RAGAS</div>
+  </div>
+
+  <div class="pd-section">
+    <h2>Phase 1 — Content-Aware Chunking</h2>
+    <p>The first insight: tables and prose need different chunking strategies. For <strong>tables</strong>, a regex pattern detects markdown table syntax and keeps them completely intact — never split across chunks. The preceding paragraph context is extracted and prepended as a heading. For <strong>narrative text</strong>, a two-pass strategy: first split by markdown headers, then recursively chunk at 1,000 characters with 100-character overlap.</p>
+    <p>Result: 601 total chunks — 528 text (87.9%) and 73 table (12.1%). Every chunk carries rich metadata: content_type, item_number, page, and section — this metadata becomes critical for filtered retrieval.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Phase 2 — Hybrid Search with RRF Fusion</h2>
+    <p>Pure vector search misses exact financial terms: specific dollar amounts, accounting standard codes (ASU 2016-13), proper nouns. Pure BM25 misses semantic similarity: "earnings" vs "net income." The solution: run both in parallel and fuse rankings using <strong>Reciprocal Rank Fusion (k=60)</strong> — the industry standard from Cormack et al., 2009.</p>
+    <p>The content_type metadata filter was a major quality improvement. When the agent calls table_search, ChromaDB filters to only table chunks — zero cross-contamination between financial tables and prose sections.</p>
+    <p><strong>Embeddings:</strong> BGE-M3 (BAAI) — chosen over text-embedding-ada-002 for state-of-the-art MTEB performance, multi-granularity retrieval support, and zero per-token cost running locally.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Phase 3 — ReAct Agent with Tool Use</h2>
+    <p>The agent runs a ReAct loop — up to 8 iterations, resolving most questions in 2–3. Two tools: <strong>text_search</strong> for qualitative questions (risk factors, strategy, competition) and <strong>table_search</strong> for quantitative questions (revenues, debt, cash flows). The system prompt explicitly routes: quantitative → table_search first; qualitative → text_search first; comparisons → both tools before answering. This routing reduced unnecessary tool calls by ~40%.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Phase 4 — Observability & Evaluation</h2>
+    <p><strong>LangSmith</strong> traces every step: LLM calls (token counts, latency), tool calls (query, chunks retrieved), and the full prompt/response for every turn. The nested waterfall view makes it immediately obvious when the agent is over-retrieving or making unnecessary calls.</p>
+    <p><strong>RAGAS evaluation</strong> uses 4 metrics — Faithfulness (hallucination detection), Answer Relevancy, Context Precision, Context Recall — over a hand-crafted 10-question golden dataset covering financial lookups, risk analysis, multi-hop reasoning, and accounting policy questions.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Key Lessons Learned</h2>
+    <div class="lesson-grid">
+      <div class="lesson"><h4>Content-aware chunking is everything</h4><p>Splitting tables mid-row is catastrophic for financial Q&A. Detecting and preserving table structure gave the largest single quality improvement.</p></div>
+      <div class="lesson"><h4>Metadata filtering is underrated</h4><p>Adding content_type filtering to vector queries dramatically improves precision. The model should never get prose chunks when it asked for a financial table.</p></div>
+      <div class="lesson"><h4>Observability from day one</h4><p>LangSmith traces made it immediately obvious when the agent was over-retrieving. Without traces, these issues are completely invisible.</p></div>
+      <div class="lesson"><h4>RAGAS needs ground truth</h4><p>The evaluation pipeline is only as good as the golden dataset. Accurate ground truth for financial questions took significant time to write carefully.</p></div>
+    </div>
+  </div>
+
+  <div class="pd-section">
+    <h2>Tech Stack</h2>
+    <div class="tags">
+      <span class="tag tag-g">Claude claude-opus-4-5</span><span class="tag tag-g">ChromaDB</span><span class="tag tag-g">BGE-M3</span><span class="tag tag-g">BM25 + RRF</span>
+      <span class="tag">Anthropic Tool Use API</span><span class="tag">LangSmith</span><span class="tag">RAGAS</span>
+      <span class="tag">Streamlit</span><span class="tag">Docling</span><span class="tag">LangChain</span><span class="tag">Python</span>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; <span style="cursor:pointer;text-decoration:underline" onclick="showPage('home')">Back to portfolio</span></footer>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PROJECT: DOCMATE
+══════════════════════════════════════ -->
+<div id="page-docmate" class="page">
+<main><div class="wrap">
+<div class="proj-detail">
+  <button class="back-btn" onclick="showPage('home')">← Back to portfolio</button>
+  <div class="pd-hero">
+    <div class="pd-label">Project 02 · Healthcare AI · NLP · RAG</div>
+    <h1 class="pd-title">DocMate-AI — Medical Chatbot Engineered for Trust</h1>
+    <p class="pd-lead">A production-grade medical AI assistant where the design brief wasn't "build a chatbot" — it was "build something that can't give wrong medical guidance." Every architectural decision follows from that constraint.</p>
+    <div class="pd-links">
+      <a class="btn-solid" href="https://github.com/nandhakv12/DocMate-AI-Your-virtual-AI-powered-medical-assistant" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="mc"><div class="mn">90%+</div><div class="ml">Medical entity recognition accuracy</div></div>
+    <div class="mc"><div class="mn">40%</div><div class="ml">Reduction in query latency via hybrid retrieval</div></div>
+    <div class="mc"><div class="mn">HIPAA</div><div class="ml">Compliant APIs on AWS ECS</div></div>
+  </div>
+
+  <div class="pd-section">
+    <h2>The Core Problem: Healthcare AI's Unique Failure Mode</h2>
+    <p>Most AI assistants fail gracefully — a wrong answer about a restaurant recommendation is annoying. A wrong answer about drug interactions or symptom interpretation can cause real harm. This changes the entire engineering approach.</p>
+    <p>I started by defining the failure modes explicitly: hallucinated medical facts, confident but wrong diagnoses, missing context across multi-turn conversations, unsecured health data. Then I engineered backward from each one.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Architecture</h2>
+    <p><strong>Intent & Entity Layer (RASA NLU):</strong> Handles intent classification, slot filling, and dialogue management. Medical entity recognition at 90%+ accuracy — identifying symptoms, conditions, medications, and anatomical references in free-text input.</p>
+    <p><strong>Retrieval Layer (RAG with FAISS + Pinecone):</strong> User queries trigger hybrid retrieval — semantic search via Pinecone for conceptual matches, dense vector search via FAISS for speed. Results are re-ranked by a cross-encoder before reaching the generation model. Reduces query latency by 40% while maintaining retrieval quality across multi-turn dialogues.</p>
+    <p><strong>Generation & Safety Layer:</strong> LLM reasoning grounded in retrieved evidence. Prompt regression tests catch drift. Relevance scoring ensures context quality. Hallucination checkpoints verify generated claims against source chunks. Human-in-the-loop review for flagged outputs.</p>
+    <p><strong>Voice Layer (Whisper + TTS):</strong> Speech-to-text via OpenAI Whisper, text-to-speech for responses, enabling a fully voice-driven consultation flow — important for accessibility in healthcare contexts.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Deployment: HIPAA-Aligned on AWS ECS</h2>
+    <ul>
+      <li>Dockerized FastAPI services with JWT authentication</li>
+      <li>AWS ECS for container orchestration and auto-scaling</li>
+      <li>Custom FastAPI connectors between RASA and the LLM layer</li>
+      <li>Encrypted data transmission and storage for PHI compliance</li>
+      <li>API rate limiting and audit logging for all health data access</li>
+    </ul>
+  </div>
+
+  <div class="pd-section">
+    <h2>What Makes It Different</h2>
+    <p>Most medical chatbot demos use a simple prompt + GPT-4 setup. DocMate's architecture reflects real healthcare constraints: the multi-layer retrieval ensures answers are grounded in evidence, not generated from model weights. The testing infrastructure — regression tests, relevance scoring, hallucination checks — is the same kind of quality gate used in production clinical decision support systems.</p>
+    <p>Voice enablement also matters: in a clinical or eldercare context, text interfaces have significant accessibility barriers. The Whisper integration makes the system genuinely usable for patients who struggle with typing.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Tech Stack</h2>
+    <div class="tags">
+      <span class="tag tag-g">RASA NLU</span><span class="tag tag-g">RAG</span><span class="tag tag-g">LangChain</span>
+      <span class="tag">BERT</span><span class="tag">FAISS</span><span class="tag">Pinecone</span>
+      <span class="tag">OpenAI Whisper</span><span class="tag">TTS</span>
+      <span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">AWS ECS</span><span class="tag">JWT</span>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; <span style="cursor:pointer;text-decoration:underline" onclick="showPage('home')">Back to portfolio</span></footer>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PROJECT: RL
+══════════════════════════════════════ -->
+<div id="page-rl" class="page">
+<main><div class="wrap">
+<div class="proj-detail">
+  <button class="back-btn" onclick="showPage('home')">← Back to portfolio</button>
+  <div class="pd-hero">
+    <div class="pd-label">Project 03 · Reinforcement Learning · PyTorch</div>
+    <h1 class="pd-title">Optimized RL for Decision-Making — A2C with PER & Offline RL</h1>
+    <p class="pd-lead">A deep dive into sample efficiency in reinforcement learning. Why do most RL agents waste so much experience? This project explores Prioritized Experience Replay, Advantage Actor-Critic, and Offline RL to answer that question on CartPole — and the lessons generalise far beyond it.</p>
+    <div class="pd-links">
+      <a class="btn-solid" href="https://github.com/nandhakv12/Optimized-Reinforcement-Learning-for-decision-making" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="mc"><div class="mn">35%</div><div class="ml">Faster convergence vs baseline</div></div>
+    <div class="mc"><div class="mn">25%</div><div class="ml">Lower variance in reward signals</div></div>
+    <div class="mc"><div class="mn">40%</div><div class="ml">Improvement in sample efficiency</div></div>
+  </div>
+
+  <div class="pd-section">
+    <h2>Why Sample Efficiency?</h2>
+    <p>Reinforcement learning has a data efficiency problem. Standard algorithms treat all experiences equally — a rare, highly informative transition gets the same learning weight as a common, low-value one. In real-world settings (robotics, clinical decision support, financial trading), data is expensive and environments don't reset. Getting more learning from fewer interactions is critical.</p>
+    <p>This project asks: how much can we improve convergence and stability purely by being smarter about which experiences we learn from?</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Architecture: A2C + PER</h2>
+    <p><strong>Advantage Actor-Critic (A2C)</strong> is an asynchronous policy gradient algorithm. The Actor learns which actions to take; the Critic estimates the value of being in a state. The Advantage function tells the Actor how much better an action was compared to the average — this reduces variance compared to pure policy gradient methods.</p>
+    <p><strong>Prioritized Experience Replay (PER)</strong> assigns a priority to each transition based on the TD-error — how surprising the reward was. High-priority transitions (where the agent was most wrong) get sampled more frequently. This directly targets the sample inefficiency problem.</p>
+    <p><strong>Hyperparameter tuning with Optuna:</strong> Automated search over learning rate, discount factor (γ), entropy coefficient, and PER priority exponent. The tuning run uses Tree-structured Parzen Estimator (TPE) — a Bayesian approach that's far more efficient than grid search.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Repository Contents</h2>
+    <ul>
+      <li><strong>a2c_model.py</strong> — Actor-Critic network definition (shared CNN backbone + separate heads)</li>
+      <li><strong>worker.py</strong> — Asynchronous worker processes for parallel environment interaction</li>
+      <li><strong>main.py</strong> — Training loop with PER integration</li>
+      <li><strong>tune_a2c_optuna.py</strong> — Optuna hyperparameter search with pruning</li>
+      <li><strong>assignment_3_part_1.ipynb</strong> — Part 1: vanilla A2C baseline experiments</li>
+      <li><strong>assignment_3_part_2.ipynb</strong> — Part 2: PER + Offline RL improvements</li>
+      <li>Evaluation plots: avg reward per episode, per-thread reward, smoothed avg reward</li>
+    </ul>
+  </div>
+
+  <div class="pd-section">
+    <h2>The Deeper Insight</h2>
+    <p>RL forces you to be explicit about what "good" means — not just at a single timestep but across a trajectory over time. The reward function design matters as much as the algorithm. In this project, the stability improvements from PER came from something non-obvious: reducing the variance of gradient updates, not just improving the quality of individual transitions. Stability and sample efficiency are more tightly coupled than they appear.</p>
+    <p>The Offline RL component — learning from a fixed dataset of pre-collected transitions without environment interaction — is where I think the most interesting real-world applications are. Clinical trial data, historical trading decisions, autonomous driving logs: these are all offline RL problems in disguise.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Tech Stack</h2>
+    <div class="tags">
+      <span class="tag tag-g">PyTorch</span><span class="tag tag-g">OpenAI Gym</span><span class="tag tag-g">A2C</span>
+      <span class="tag">PER (Prioritized Experience Replay)</span><span class="tag">Offline RL</span>
+      <span class="tag">Optuna</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; <span style="cursor:pointer;text-decoration:underline" onclick="showPage('home')">Back to portfolio</span></footer>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PROJECT: BLURRED REALITIES
+══════════════════════════════════════ -->
+<div id="page-blurred" class="page">
+<main><div class="wrap">
+<div class="proj-detail">
+  <button class="back-btn" onclick="showPage('home')">← Back to portfolio</button>
+  <div class="pd-hero">
+    <div class="pd-label">Project 04 · Computer Vision · Deep Learning</div>
+    <h1 class="pd-title">Blurred Realities — Detecting AI-Generated Images Under Adversarial Attack</h1>
+    <p class="pd-lead">As generative image models got better, I got curious about the other side: can a model reliably tell the difference between a real photograph and a synthetically generated one — even when the synthetic image has been specifically crafted to fool detectors?</p>
+    <div class="pd-links">
+      <a class="btn-solid" href="https://github.com/nandhakv12/Blurred-Realities-AI-Generated-Image-Detection-System-" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="mc"><div class="mn">92%+</div><div class="ml">Detection accuracy across adversarial datasets</div></div>
+    <div class="mc"><div class="mn">FGSM</div><div class="ml">Robust against Fast Gradient Sign Method attacks</div></div>
+    <div class="mc"><div class="mn">3</div><div class="ml">Perturbation types tested: FGSM, JPEG, blur</div></div>
+  </div>
+
+  <div class="pd-section">
+    <h2>Why Adversarial Robustness Matters</h2>
+    <p>A deepfake detector that works on clean images is not a deepfake detector — it's a benchmark score. Real adversaries don't submit clean images. They apply JPEG compression to remove high-frequency artifacts, add Gaussian blur to smooth out model-specific patterns, or use gradient-based attacks (FGSM, PGD) to specifically target the classifier's decision boundary.</p>
+    <p>The question this project answers: what architecture choices make a detector robust across all three perturbation types simultaneously?</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Architecture: ViT + CNN + Contrastive Learning</h2>
+    <p><strong>Vision Transformers (ViTs)</strong> capture global structural patterns — the long-range dependencies that distinguish real photographs (which follow physical light and shadow rules) from generated images (which sometimes violate them in subtle ways). CNNs capture local texture features — model-specific artifacts that appear at pixel level.</p>
+    <p><strong>Contrastive Learning</strong> is the key component that gives the model robustness. Instead of training on hard binary labels (real/fake), contrastive loss trains the model to embed real images close together and far from generated images in representation space — regardless of surface-level perturbations. This is why the model maintains accuracy under JPEG compression and blur: the learned representation is about structure, not surface.</p>
+    <p>The three components are trained jointly — the ViT and CNN provide complementary features, and the contrastive objective shapes the embedding space for generalisation.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Adversarial Evaluation Protocol</h2>
+    <ul>
+      <li><strong>FGSM (Fast Gradient Sign Method):</strong> Computes the gradient of the loss w.r.t. the input image and perturbs pixels in the direction that maximises loss. Tests whether the model's decision boundary is robust to gradient-based attack.</li>
+      <li><strong>JPEG Compression:</strong> Simulates the most common real-world transformation applied to digital images. Removes high-frequency DCT coefficients — which often carry model-specific generation artifacts.</li>
+      <li><strong>Gaussian Blur:</strong> Smooths pixel-level artifacts. Tests whether the model relies on local texture features that are easily destroyed by low-pass filtering.</li>
+    </ul>
+    <p>The model achieves 92%+ accuracy consistently across all three perturbation types — the contrastive objective is the primary reason for this cross-perturbation robustness.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Tech Stack</h2>
+    <div class="tags">
+      <span class="tag tag-g">Vision Transformers (ViTs)</span><span class="tag tag-g">CNNs</span><span class="tag tag-g">Contrastive Learning</span>
+      <span class="tag">PyTorch</span><span class="tag">FGSM</span><span class="tag">Adversarial Robustness Toolbox</span>
+      <span class="tag">torchvision</span><span class="tag">NumPy</span>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; <span style="cursor:pointer;text-decoration:underline" onclick="showPage('home')">Back to portfolio</span></footer>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PROJECT: E-COMMERCE
+══════════════════════════════════════ -->
+<div id="page-ecommerce" class="page">
+<main><div class="wrap">
+<div class="proj-detail">
+  <button class="back-btn" onclick="showPage('home')">← Back to portfolio</button>
+  <div class="pd-hero">
+    <div class="pd-label">Project 05 · Big Data · ML Pipelines · Analytics</div>
+    <h1 class="pd-title">E-commerce User Behavior Analysis at Scale</h1>
+    <p class="pd-lead">10 million+ clickstream logs. The question wasn't just "what did customers buy?" — it was "why did they leave, when did they churn, and what patterns predict future behaviour?" A complete big-data pipeline from raw logs to business insights.</p>
+    <div class="pd-links">
+      <a class="btn-solid" href="https://github.com/nandhakv12/End-to-End-Big-Data-Pipeline-using-Hadoop-and-Spark-for-eCommerce-User-Behavior-Analysis" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="mc"><div class="mn">10M+</div><div class="ml">Clickstream logs processed</div></div>
+    <div class="mc"><div class="mn">35%</div><div class="ml">Faster query performance vs baseline</div></div>
+    <div class="mc"><div class="mn">Sub-s</div><div class="ml">Real-time Kafka stream latency</div></div>
+  </div>
+
+  <div class="pd-section">
+    <h2>The Infrastructure</h2>
+    <p><strong>Ingestion (Kafka):</strong> Real-time clickstream events streamed via Apache Kafka. The Dockerized environment (docker-compose.yaml) spins up the full Hadoop + Kafka stack locally — NameNode, DataNode, ResourceManager, NodeManager, and Kafka broker — making the pipeline fully reproducible.</p>
+    <p><strong>Storage (HDFS):</strong> Raw logs ingested via ingest_data.sh and uploaded to HDFS. The HDFS verification screenshots in the repo show the file system structure after ingestion — a useful reference for understanding the data partitioning strategy.</p>
+    <p><strong>Processing (PySpark):</strong> Distributed data transformations handle sessionisation (grouping events by user session), user-level aggregation, missing-value treatment, outlier detection, and categorical encoding at scale. PySpark's lazy evaluation model means transformations are optimised before execution — the 35% query improvement comes largely from partition-aware joins and broadcast variables for small lookup tables.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Analytics & ML</h2>
+    <p><strong>RFM Segmentation:</strong> Recency, Frequency, Monetary value scoring segments customers into high-value, at-risk, and churned cohorts. This drives targeted intervention — different email campaigns, discount thresholds, and retention offers per segment.</p>
+    <p><strong>Churn Prediction:</strong> Logistic Regression and Random Forest trained on session-level features — time since last purchase, average session duration, category affinity, return rate. The Random Forest model's feature importance scores revealed that session abandonment rate was the single strongest churn predictor — more predictive than recency.</p>
+    <p><strong>Time-Series Forecasting (ARIMA + Prophet):</strong> Daily and weekly demand forecasting at category level. Prophet's seasonality decomposition handled the non-linear holiday effects that ARIMA struggled with. The forecasts feed directly into inventory planning.</p>
+    <p><strong>Funnel & Cohort Analysis:</strong> Conversion funnel from first visit → product view → add to cart → purchase → return. Cohort retention curves show how customer retention changes by acquisition month — a critical signal for marketing spend optimisation.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Repository Structure</h2>
+    <ul>
+      <li><strong>EAD.ipynb</strong> — Exploratory data analysis and full ML pipeline (99.9% of the codebase)</li>
+      <li><strong>docker-compose.yaml</strong> — Full Hadoop + Kafka stack definition</li>
+      <li><strong>ingest_data.sh</strong> — HDFS data ingestion shell script</li>
+      <li><strong>config</strong> — Hadoop configuration files</li>
+      <li>Screenshots: Docker setup, HDFS verification, output files, upload process</li>
+    </ul>
+  </div>
+
+  <div class="pd-section">
+    <h2>Tech Stack</h2>
+    <div class="tags">
+      <span class="tag tag-g">Apache Spark (PySpark)</span><span class="tag tag-g">Hadoop (HDFS)</span><span class="tag tag-g">Apache Kafka</span>
+      <span class="tag">Docker</span><span class="tag">ARIMA</span><span class="tag">Prophet</span>
+      <span class="tag">scikit-learn</span><span class="tag">PostgreSQL</span><span class="tag">Tableau</span><span class="tag">Power BI</span>
+    </div>
+  </div>
+</div>
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; <span style="cursor:pointer;text-decoration:underline" onclick="showPage('home')">Back to portfolio</span></footer>
+</div>
+
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg = document.getElementById('page-'+name);
+  if(pg){ pg.classList.add('active'); window.scrollTo(0,0); }
+  setupReveal();
+}
+
+function showProject(name){
+  showPage(name);
+}
+
+function setupReveal(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:0.06});
+  document.querySelectorAll('.reveal').forEach(el=>{
+    el.classList.remove('in');
+    obs.observe(el);
+  });
+}
+
+function openMail(){
+  var u='nandhakv12'; var d='gmail.com';
+  window.location.href='mailto:'+u+'@'+d;
+}
+
+document.addEventListener('DOMContentLoaded', setupReveal);
+</script>
+
+<!-- GOOGLE SCHOLAR PAGE -->
+<div id="page-scholar" class="page">
+<main><div class="wrap">
+<div class="proj-detail">
+  <button class="back-btn" onclick="showPage('home')">← Back to portfolio</button>
+  <div class="pd-hero">
+    <div class="pd-label">Research · IEEE · Google Scholar</div>
+    <h1 class="pd-title">Publications & Research</h1>
+    <p class="pd-lead">I published my first paper as an undergraduate because I could not find existing work that solved the problem I was working on. Research, for me, is not separate from engineering — it is what happens when the tools do not exist yet and you have to figure it out yourself.</p>
+    <div class="pd-links">
+      <a class="btn-solid" href="https://scholar.google.com/citations?user=YRvLkV4AAAAJ" target="_blank">Google Scholar ↗</a>
+    </div>
+  </div>
+
+  <div class="metric-row">
+    <div class="mc"><div class="mn">7</div><div class="ml">Total citations</div></div>
+    <div class="mc"><div class="mn">2</div><div class="ml">h-index</div></div>
+    <div class="mc"><div class="mn">4</div><div class="ml">Published papers</div></div>
+  </div>
+
+  <div class="pd-section">
+    <h2>The Pattern Behind the Work</h2>
+    <p>All four papers were published while I was an undergraduate at Easwari Engineering College — before I had any formal ML coursework. Each came from a real-world problem I wanted to solve. The supermarket AI came from observing produce waste at manual checkout. The eye-gaze system came from wanting to build accessible interfaces for paralysed patients without expensive hardware. The hand gesture system came from exploring touchless interaction. The blockchain voting system came from wanting to make democratic processes auditable and tamper-resistant.</p>
+    <p>The pattern is consistent: identify a real constraint, design the minimum viable system that addresses it, build it, test it, publish what you learned. That approach has not changed — I just apply it to larger and more complex systems now.</p>
+  </div>
+
+  <div class="pd-section">
+    <h2>Publications</h2>
+
+    <div class="ri" style="padding:1.75rem 0">
+      <div class="rn">01</div>
+      <div>
+        <div class="rt"><a href="https://ieeexplore.ieee.org/document/10193204" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">AI-Driven Produce Management and Self-Checkout System for Supermarkets</a><span class="rb">5 Citations · First Author</span><a href="https://ieeexplore.ieee.org/document/10193204" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div>
+        <div class="rv" style="margin-bottom:.75rem">4th International Conference on Electronics and Sustainable Communication Systems (ICESC) · 2023</div>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.75">The most-cited paper in my portfolio. Built an AI system combining computer vision (object detection for produce identification) with automated checkout — eliminating manual barcode scanning and reducing produce waste through real-time quality grading. Uses YOLOv5 for multi-class produce detection and a custom pricing engine factoring quality scores. Presented at ICESC 2023 with co-authors from Easwari Engineering College.</p>
+        <div class="tags" style="margin-top:.65rem"><span class="tag">Computer Vision</span><span class="tag">YOLOv5</span><span class="tag">Object Detection</span><span class="tag">Retail Automation</span><span class="tag">Quality Grading</span></div>
+      </div>
+    </div>
+
+    <div class="ri" style="padding:1.75rem 0">
+      <div class="rn">02</div>
+      <div>
+        <div class="rt"><a href="https://ieeexplore.ieee.org/document/10602260" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">Gazecon — Assistive Control System for Paralyzed People Using Vision-Based Eye-Gaze Tracking</a><span class="rb">2 Citations</span><a href="https://ieeexplore.ieee.org/document/10602260" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div>
+        <div class="rv" style="margin-bottom:.75rem">International Conference on Advances in Computing, Communication and Applied Informatics (ACCAI) · 2024</div>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.75">An assistive technology system enabling paralysed or severely motor-impaired individuals to control computer interfaces using only eye movement. Webcam-based gaze tracker with a custom calibration pipeline, gaze-to-screen-region mapping, and dwell-time-as-click interpretation. Built as a hardware-minimal alternative to expensive commercial gaze-tracking devices — the project I am most proud of from my undergraduate years, requiring real-time CV, UI responsiveness, and accessibility UX to work together.</p>
+        <div class="tags" style="margin-top:.65rem"><span class="tag">Computer Vision</span><span class="tag">Eye-Gaze Tracking</span><span class="tag">OpenCV</span><span class="tag">Assistive Technology</span><span class="tag">Accessibility</span></div>
+      </div>
+    </div>
+
+    <div class="ri" style="padding:1.75rem 0">
+      <div class="rn">03</div>
+      <div>
+        <div class="rt"><a href="https://ieeexplore.ieee.org/document/10369326" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">Secured Electronic Voting System Using Blockchain Technology</a><span class="rb">2 Citations</span><a href="https://ieeexplore.ieee.org/document/10369326" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div>
+        <div class="rv" style="margin-bottom:.75rem">RMKMATE · 2023</div>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.75">A blockchain-based electronic voting system addressing transparency and tamper-resistance in digital elections. Each vote recorded as a distributed ledger transaction — making retrospective manipulation computationally infeasible. Includes voter authentication, vote encryption, and a public audit trail enabling verification without revealing individual ballots.</p>
+        <div class="tags" style="margin-top:.65rem"><span class="tag">Blockchain</span><span class="tag">Distributed Systems</span><span class="tag">Cryptography</span><span class="tag">Electronic Voting</span></div>
+      </div>
+    </div>
+
+    <div class="ri" style="padding:1.75rem 0;border-bottom:none">
+      <div class="rn">04</div>
+      <div>
+        <div class="rt"><a href="https://ieeexplore.ieee.org/document/10368876" target="_blank" style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);">Intelligent System for Online Hand Gesture Prediction</a><a href="https://ieeexplore.ieee.org/document/10368876" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-light);padding:2px 8px;border-radius:2px;margin-left:6px;text-decoration:none;">IEEE ↗</a></div>
+        <div class="rv" style="margin-bottom:.75rem">RMKMATE · 2023</div>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.75">Real-time hand gesture recognition for touchless interaction. Uses MediaPipe for hand landmark detection and a custom classifier trained on gesture sequences. Designed for contexts where physical interface contact is undesirable — healthcare, industrial control, accessibility. Achieves low-latency inference suitable for real-time use on commodity hardware.</p>
+        <div class="tags" style="margin-top:.65rem"><span class="tag">Computer Vision</span><span class="tag">MediaPipe</span><span class="tag">Gesture Recognition</span><span class="tag">Real-time Inference</span><span class="tag">HCI</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-section">
+    <h2>Research Areas</h2>
+    <div class="lesson-grid">
+      <div class="lesson"><h4>Computer Vision & Perception</h4><p>Object detection, eye-gaze tracking, gesture recognition — all three grounded in real accessibility or automation use cases.</p></div>
+      <div class="lesson"><h4>Assistive Technology</h4><p>Gazecon and the hand gesture system both target motor-impaired users — a population underserved by mainstream HCI research.</p></div>
+      <div class="lesson"><h4>Retail & Automation AI</h4><p>The supermarket system sits at the intersection of computer vision, pricing algorithms, and human-in-the-loop retail workflows.</p></div>
+      <div class="lesson"><h4>Distributed & Secure Systems</h4><p>Blockchain voting explores how cryptographic guarantees can make democratic processes more transparent and auditable.</p></div>
+    </div>
+  </div>
+
+  <div class="pd-section">
+    <h2>Citation Profile</h2>
+    <p>All papers published while an undergraduate. The AI-Driven Produce Management paper has accumulated 5 citations since 2023 — strong for an undergraduate publication at an applied AI venue. My Scholar profile is verified with my University at Buffalo email.</p>
+    <div class="tags" style="margin-top:.85rem">
+      <span class="tag tag-g">Total Citations: 7</span>
+      <span class="tag tag-g">h-index: 2</span>
+      <span class="tag tag-g">Since 2021 Citations: 7</span>
+      <span class="tag tag-g">First Author: 1 paper</span>
+    </div>
+  </div>
+
+</div>
+</div></main>
+<footer>© 2026 Nandhakumar Vadivel &nbsp;·&nbsp; <span style="cursor:pointer;text-decoration:underline" onclick="showPage('home')">Back to portfolio</span></footer>
+</div>
+
+</body>
+</html>
